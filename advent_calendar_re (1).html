@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RE Revision Advent Calendar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 { margin-bottom: 20px; }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .door {
+      background: #c62828;
+      color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      font-weight: bold;
+    }
+
+    .door:hover {
+      transform: scale(1.05);
+      background: #b71c1c;
+    }
+
+    .content-box {
+      margin-top: 20px;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>RE Revision Advent Calendar</h1>
+
+  <div class="calendar" id="calendar"></div>
+
+  <div class="content-box" id="contentBox"></div>
+
+  <script>
+    const items = [
+      "Explain what Catholics mean by the Trinity.",
+      "Riddle: I am a light for your path, a guide for your life, found in many homes. What am I? (Answer: The Bible)",
+      "Task: Write down three reasons why the Eucharist is important for Catholics.",
+      "Judaism: What is the Shema and why is it important?",
+      "Catholic Practice: Describe one key feature of Baptism.",
+      "Quiz: Name two of the Ten Commandments.",
+      "Who was Moses and why is he significant in Judaism?",
+      "Explain natural law in Catholic teaching.",
+      "Task: Draw a symbol of the Holy Spirit and label its meaning.",
+      "What is the significance of the Torah for Jews?",
+      "Riddle: I am a place of gathering, prayer, and Torah reading. What am I? (Answer: Synagogue)",
+      "Catholic expression: What is meant by 'sacred art'?",
+      "Explain transubstantiation.",
+      "Judaism practice: What happens during Shabbat?",
+      "Task: Summarise the creation story in Genesis 1 in five bullet points.",
+      "What is the Magisterium?",
+      "Quiz: Name a Jewish festival and explain why it is celebrated.",
+      "What does the Nicene Creed say about Jesus?",
+      "Task: Write down a strength and weakness of using symbols in worship.",
+      "Explain the concept of the Messiah in Judaism.",
+      "Riddle: I am a box on a doorpost containing holy words. What am I? (Answer: Mezuzah)",
+      "What is meant by 'stewardship' in Christianity?",
+      "Task: Create a mind map on Catholic forms of expression.",
+      "Judaism: What is the Covenant?"
+    ];
+
+    const calendar = document.getElementById('calendar');
+    const contentBox = document.getElementById('contentBox');
+
+    // Create 24 doors
+    for (let i = 1; i <= 24; i++) {
+      const door = document.createElement('div');
+      door.className = 'door';
+      door.textContent = i;
+
+      door.addEventListener('click', () => {
+        contentBox.style.display = 'block';
+        contentBox.textContent = items[i - 1];
+      });
+
+      calendar.appendChild(door);
+    }
+  </script>
+</body>
+</html>
